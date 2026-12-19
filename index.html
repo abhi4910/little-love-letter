@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place for You 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #fce8ef;
+  --deep-pink: #d87596;
+  --rose: #bd5478;
+  --ink: #714858;
+  --soft: #fff8fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 15%, #fff8fb 0 3%, transparent 25%),
+    radial-gradient(circle at 85% 80%, #f7d9e5 0 2%, transparent 25%),
+    linear-gradient(135deg, #fcecf2, #f9dce7);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "♡";
+  position: fixed;
+  top: 8%;
+  left: 5%;
+  font-size: 35px;
+  color: #e8a8bd;
+  opacity: .45;
+  pointer-events: none;
+}
+
+body::after {
+  content: "✿";
+  position: fixed;
+  bottom: 7%;
+  right: 6%;
+  font-size: 42px;
+  color: #e5a0b7;
+  opacity: .4;
+  pointer-events: none;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px 55px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small-label {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #bd7890;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 12vw, 76px);
+  font-weight: 400;
+  color: var(--rose);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: #a56b80;
+  margin-bottom: 28px;
+}
+
+.letter {
+  width: min(100%, 520px);
+  padding: 30px 25px;
+  border: 1px solid rgba(205, 135, 159, .25);
+  border-radius: 22px;
+  background: rgba(255, 250, 252, .82);
+  box-shadow: 0 12px 35px rgba(155, 91, 116, .09);
+  text-align: left;
+  position: relative;
+}
+
+.letter::before {
+  content: "❀";
+  position: absolute;
+  top: 10px;
+  right: 17px;
+  color: #e5a0b7;
+  font-size: 22px;
+}
+
+.letter p {
+  font-size: 21px;
+  line-height: 1.65;
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 17px;
+  color: #765060;
+}
+
+.letter p:last-child {
+  margin-bottom: 0;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  color: var(--rose);
+  text-align: right;
+  margin-top: 20px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d77d9b, #c76488);
+  color: white;
+  padding: 13px 25px;
+  margin-top: 25px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(190, 93, 130, .2);
+  transition: transform .25s, box-shadow .25s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:hover {
+  box-shadow: 0 9px 24px rgba(190, 93, 130, .3);
+}
+
+/* Floating decorations */
+
+.float {
+  position: fixed;
+  pointer-events: none;
+  opacity: .65;
+  animation: floatUp 8s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  15% { opacity: .65; }
+  85% { opacity: .65; }
+  100% { transform: translateY(-15vh) rotate(35deg); opacity: 0; }
+}
+
+/* Page 3 rose */
+
+.rose-area {
+  margin: 25px auto 12px;
+  width: 190px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.rose {
+  position: relative;
+  width: 130px;
+  height: 175px;
+  cursor: pointer;
+}
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 95px;
+  background: linear-gradient(to right, #568c63, #8fbd83);
+  left: 63px;
+  top: 75px;
+  border-radius: 10px;
+  transform: rotate(4deg);
+}
+
+.leaf {
+  position: absolute;
+  width: 34px;
+  height: 17px;
+  background: #82ad7e;
+  border-radius: 100% 0 100% 0;
+  top: 120px;
+  left: 67px;
+  transform: rotate(-20deg);
+}
+
+.leaf.two {
+  left: 35px;
+  top: 140px;
+  transform: rotate(35deg) scaleX(-1);
+}
+
+.bloom {
+  position: absolute;
+  top: 12px;
+  left: 33px;
+  width: 65px;
+  height: 65px;
+}
+
+.petal {
+  position: absolute;
+  width: 36px;
+  height: 48px;
+  left: 15px;
+  top: 7px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(145deg, #f6a5ba, #c94f78);
+  transform-origin: 50% 85%;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  box-shadow: inset 2px 2px 7px rgba(255,255,255,.35);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) scale(.25); }
+.petal:nth-child(2) { transform: rotate(60deg) scale(.25); }
+.petal:nth-child(3) { transform: rotate(120deg) scale(.25); }
+.petal:nth-child(4) { transform: rotate(180deg) scale(.25); }
+.petal:nth-child(5) { transform: rotate(240deg) scale(.25); }
+.petal:nth-child(6) { transform: rotate(300deg) scale(.25); }
+
+.rose.open .petal:nth-child(1) { transform: rotate(0deg) translateY(-12px) scale(1); }
+.rose.open .petal:nth-child(2) { transform: rotate(60deg) translateY(-12px) scale(1); }
+.rose.open .petal:nth-child(3) { transform: rotate(120deg) translateY(-12px) scale(1); }
+.rose.open .petal:nth-child(4) { transform: rotate(180deg) translateY(-12px) scale(1); }
+.rose.open .petal:nth-child(5) { transform: rotate(240deg) translateY(-12px) scale(1); }
+.rose.open .petal:nth-child(6) { transform: rotate(300deg) translateY(-12px) scale(1); }
+
+.rose-center {
+  position: absolute;
+  top: 28px;
+  left: 25px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f7c2a1, #d96b83);
+  z-index: 3;
+  transform: scale(.2);
+  transition: transform .8s ease .3s;
+}
+
+.rose.open .rose-center {
+  transform: scale(1);
+}
+
+.tap-hint {
+  font-family: 'Quicksand', sans-serif;
+  color: #ad7187;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Folded note */
+
+.note-wrap {
+  margin-top: 20px;
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+.note-wrap.visible {
+  display: block;
+}
+
+.chit {
+  width: 190px;
+  height: 115px;
+  margin: auto;
+  background: #fffaf0;
+  border: 1px solid #e9d9c5;
+  border-radius: 5px;
+  box-shadow: 0 7px 18px rgba(100, 65, 65, .12);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .5s ease;
+}
+
+.chit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 24px,
+    rgba(211, 181, 163, .2) 25px
+  );
+}
+
+.chit::after {
+  content: "A little note for you ♡";
+  font-family: 'Great Vibes', cursive;
+  font-size: 23px;
+  color: #b76c82;
+  position: relative;
+  z-index: 1;
+}
+
+.chit.opened {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.final-letter {
+  display: none;
+  width: min(100%, 520px);
+  margin: 25px auto 0;
+  text-align: left;
+  background: rgba(255, 250, 252, .9);
+  padding: 28px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(205, 135, 159, .25);
+  box-shadow: 0 10px 30px rgba(155, 91, 116, .1);
+  animation: fadeIn 1s ease;
+}
+
+.final-letter.visible {
+  display: block;
+}
+
+.final-letter p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.7;
+  font-style: italic;
+  color: #765060;
+  margin-bottom: 17px;
+}
+
+.final-letter .ending {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  color: var(--rose);
+  text-align: right;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .page { padding: 28px 16px 45px; }
+  .letter { padding: 25px 20px; }
+  .letter p, .final-letter p { font-size: 20px; }
+  .subtitle { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="floating"></div>
+
+<!-- PAGE ONE -->
+<section class="page active" id="page1">
+  <div class="small-label">a little something, just for you</div>
+  <h1>For my sweetheart</h1>
+  <div class="subtitle">A tiny corner of the world, made with love ♡</div>
+
+  <div class="letter">
+    <p class="reveal">Hey, baby...</p>
+    <p class="reveal">I know sometimes things feel a little too much. And sometimes, even when you try to explain what's going on inside your head, it feels like nobody really understands.</p>
+    <p class="reveal">I don't want you to feel that you have to explain every little thing perfectly for me to understand you.</p>
+    <p class="reveal">I want to listen. Properly. Not just hear your words, but understand the feelings behind them too.</p>
+    <p class="reveal">You deserve to feel heard, understood and comfortable being exactly who you are.</p>
+    <div class="signature reveal">With love, always ♡</div>
+  </div>
+
+  <button onclick="goToPage(2)">A little more... ♡</button>
+</section>
+
+<!-- PAGE TWO -->
+<section class="page" id="page2">
+  <div class="small-label">sending you the warmest hug</div>
+  <h1>Come here, baby</h1>
+  <div class="subtitle">Imagine the biggest, softest hug right now ♡</div>
+
+  <div class="letter">
+    <p class="reveal">If I could, I'd take all the unnecessary noise around you and turn its volume down for a little while.</p>
+    <p class="reveal">You don't always have to be strong. You don't always have to have answers. You don't even have to pretend you're okay when you're not.</p>
+    <p class="reveal">Some days you can talk endlessly, some days you can be quiet, and some days you can simply exist. All of that is okay.</p>
+    <p class="reveal">I hope you never feel that your emotions are too much, or that you have to make yourself smaller to be understood.</p>
+    <p class="reveal">And whenever the world feels a little heavy, I hope you remember that you deserve softness too.</p>
+    <div class="signature reveal">A very tight hug ♡</div>
+  </div>
+
+  <button onclick="goToPage(3)">One last little thing... 🌹</button>
+</section>
+
+<!-- PAGE THREE -->
+<section class="page" id="page3">
+  <div class="small-label">a flower, just for you</div>
+  <h1>For you, my love</h1>
+  <div class="subtitle">Some things are better shown than promised...</div>
+
+  <div class="rose-area">
+    <div class="rose" id="rose" onclick="bloomRose()">
+      <div class="stem"></div>
+      <div class="leaf"></div>
+      <div class="leaf two"></div>
+      <div class="bloom">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="rose-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tap-hint" id="roseHint">tap the rose to let it bloom ♡</div>
+
+  <div class="note-wrap" id="noteWrap">
+    <div class="chit" id="chit" onclick="openNote()"></div>
+    <div class="tap-hint" style="margin-top:12px;">there's something inside... tap to open ♡</div>
+  </div>
+
+  <div class="final-letter" id="finalLetter">
+    <p class="reveal">My baby,</p>
+
+    <p class="reveal">I want you to know something. Your wishes, your decisions and your future matter. They matter a lot. You don't have to rush through life or figure everything out today.</p>
+
+    <p class="reveal">There's time. Time to breathe, time to understand what you really want, time to grow, and time for us to figure things out one step at a time.</p>
+
+    <p class="reveal">I don't want to be someone who makes you feel pressured. I want to be someone who listens when you speak, notices when something is bothering you, asks what you need instead of assuming, and gives you space whenever you need it.</p>
+
+    <p class="reveal">I want to understand you better, not just when things are easy, but also on the days when you're tired, frustrated or simply not in the mood to talk.</p>
+
+    <p class="reveal">I do want us together. I won't pretend otherwise. But I want that only if it's something you genuinely want too. Your happiness and peace will never be something I want you to compromise just to make me happy.</p>
+
+    <p class="reveal">Whether life takes us to some little corner of the world or a big beautiful city, whether we have a huge home or a tiny cosy one, those things mean very little to me if you're not happy. What matters is that you get to live the life you actually want.</p>
+
+    <p class="reveal">But for now, sweetheart, please relax a little. Focus on your exams. Take care of yourself. You don't have to decide anything else today.</p>
+
+    <p class="reveal">And whenever you need someone to listen, I'm here. Not to argue, not to fix everything immediately, just to understand.</p>
+
+    <p class="ending reveal">I love you, my baby. ♡</p>
+  </div>
+</section>
+
+<script>
+function goToPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const nextPage = document.getElementById('page' + number);
+  nextPage.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    observeReveals(nextPage);
+  }, 150);
+}
+
+function observeReveals(container) {
+  const items = container.querySelectorAll('.reveal:not(.show)');
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  items.forEach(item => observer.observe(item));
+}
+
+function bloomRose() {
+  const rose = document.getElementById('rose');
+  if (rose.classList.contains('open')) return;
+
+  rose.classList.add('open');
+  document.getElementById('roseHint').textContent = 'a little flower, just for you ♡';
+
+  setTimeout(() => {
+    document.getElementById('noteWrap').classList.add('visible');
+  }, 1200);
+}
+
+function openNote() {
+  const chit = document.getElementById('chit');
+  chit.classList.add('opened');
+
+  const letter = document.getElementById('finalLetter');
+  letter.classList.add('visible');
+
+  setTimeout(() => {
+    letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    observeReveals(letter);
+  }, 250);
+}
+
+/* Floating hearts and flowers */
+const decorations = ['♡', '✿', '🌸', '💕', '˚', '❀'];
+
+function addFloating() {
+  const el = document.createElement('span');
+  el.className = 'float';
+  el.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (12 + Math.random() * 17) + 'px';
+  el.style.animationDuration = (7 + Math.random() * 6) + 's';
+  document.getElementById('floating').appendChild(el);
+
+  setTimeout(() => el.remove(), 14000);
+}
+
+setInterval(addFloating, 1100);
+observeReveals(document.getElementById('page1'));
+</script>
+
+</body>
+</html>
